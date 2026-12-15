@@ -9,7 +9,7 @@
 <body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
   <div class="max-w-xl mx-auto p-4 sm:p-6">
     <!-- Header -->
-    <header class="bg-gradient-to-r from-sky-600 to-cyan-600 text-white rounded-2xl p-6 shadow-md mb-6">
+    <header class="bg-gradient-to-r from-sky-600 to-cyan-600 text-white rounded-2xl p-6 shadow-md mb-5">
       <div class="flex items-center gap-3 mb-2">
         <span class="text-3xl">🐟</span>
         <div>
@@ -25,6 +25,26 @@
         <span>3. Hasil & Saran</span>
       </div>
     </header>
+
+    <!-- Video Demo Singkat -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-base font-bold text-slate-800">🎬 Video Demo (Input → Proses → Output)</h2>
+        <span class="text-[11px] font-semibold bg-sky-100 text-sky-700 px-2.5 py-0.5 rounded-full">30–60 Detik</span>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">
+        Tonton panduan singkat cara kerja aplikasi sebelum mencoba langsung di bawah ini.
+      </p>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        class="w-full rounded-xl border border-slate-200 bg-slate-900 max-h-72"
+      >
+        <source src="demo.m4.mp4" type="video/mp4" />
+        Browser Anda tidak mendukung pemutar video HTML5.
+      </video>
+    </section>
 
     <!-- Pengaturan API Key Opsional -->
     <details class="bg-white border border-slate-200 rounded-xl p-4 mb-5 shadow-sm">
@@ -53,7 +73,7 @@
 
     <!-- Tahap 1: INPUT -->
     <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
-      <h2 class="text-base font-bold text-slate-800 mb-1">Langkah 1: Unggah Foto Ikan</h2>
+      <h2 class="text-base font-bold text-slate-800 mb-1">Coba Langsung: Unggah Foto Ikan</h2>
       <p class="text-xs text-slate-500 mb-4">
         Arahkan kamera ke bagian <b>mata, insang, atau kulit/sisik ikan</b> di tempat terang.
       </p>
@@ -107,7 +127,7 @@
     </div>
 
     <!-- Tahap 3: OUTPUT -->
-    <section id="resultBox" class="hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+    <section id="resultBox" class="hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
         <h2 class="text-base font-bold text-slate-800">Hasil Analisis Kesegaran</h2>
         <span id="statusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
@@ -119,6 +139,18 @@
         *Catatan jujur: Hasil AI merupakan alat bantu awal berbasis visual foto. Tetap periksa aroma alami ikan dan tekstur daging secara langsung sebelum membeli.
       </p>
     </section>
+
+    <!-- Footer Repo -->
+    <footer class="text-center text-xs text-slate-400 py-3">
+      <p>SiCekIkan AI — Tugas Individu Pengantar Kecerdasan Buatan</p>
+      <a
+        href="https://github.com/ASDAQHILMI123/sicekikan-ai"
+        target="_blank"
+        class="text-sky-600 underline hover:text-sky-800"
+      >
+        Lihat Kode Sumber & Repositori GitHub
+      </a>
+    </footer>
   </div>
 
   <script>
@@ -160,7 +192,6 @@
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#e0f2fe";
       ctx.fillRect(0, 0, 600, 320);
-      // Ilustrasi sederhana ikan segar
       ctx.fillStyle = "#64748b";
       ctx.beginPath();
       ctx.ellipse(290, 160, 170, 75, 0, 0, Math.PI * 2);
@@ -171,7 +202,6 @@
       ctx.lineTo(530, 220);
       ctx.closePath();
       ctx.fill();
-      // Mata jernih
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
       ctx.arc(175, 145, 18, 0, Math.PI * 2);
